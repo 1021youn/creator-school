@@ -7,6 +7,15 @@
 #gate button{min-height:30px}
 #gate svg,#gate img.icon{width:80%;height:auto}
 @media(max-width:480px){#gate{margin:5vh auto}#gate input{font-size:16px}#gate button{min-height:40px}}
+/* Compact bottom account toolbar */
+body:has(#bar:not([hidden])){display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+#app{display:block;order:0;flex:1 1 0;min-height:0;height:auto;width:100%;border:0}
+#bar{order:2;flex:0 0 auto;justify-content:flex-end;gap:5px;padding:3px 10px;font-size:11px;line-height:1.35}
+#bar button{font-size:11px;padding:4px 7px;margin:1px 0;border-radius:4px;min-height:24px}
+#bar #who{margin-right:auto;overflow-wrap:anywhere}
+#members{order:1;flex:0 1 auto;max-height:35dvh;overflow:auto;background:#fff;border-top:1px solid #ddd;font-size:12px}
+#members button{font-size:11px;padding:4px 7px;margin:2px}
+@media(max-width:600px){#bar{justify-content:flex-start}#bar #who{flex-basis:100%;margin-right:0}}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><div id="gate"><h1>Creator Lab</h1><p>승인 회원 전용 성장 관리</p><div id="config" hidden><label>Supabase 공개 키<input id="key" placeholder="sb_publishable_…"></label><button id="connect">연결 설정</button></div><div id="login" hidden><input id="email" type="email" placeholder="이메일" autocomplete="email"><input id="pw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password"><button id="signin">로그인</button> <button id="signup">회원가입</button></div><p id="status" role="status"></p><button id="retry" hidden>승인 상태 다시 확인</button> <button id="outGate" hidden>로그아웃</button></div><div id="bar" hidden><span id="who"></span><span id="sync"></span><button id="save">저장</button><button id="refresh">동기화 새로고침</button><button id="import" hidden>기존 브라우저 기록 가져오기</button><button id="admin" hidden>회원 관리</button><button id="out">로그아웃</button></div><div id="members" hidden></div><iframe id="app" title="Creator Lab" hidden></iframe><script>
 const URL_SB='https://qyvhwfnpmhgzgqpmhjvx.supabase.co';
 const PUBLIC_KEY=''; // 배포 전 공개 키를 넣거나 첫 화면에서 입력
